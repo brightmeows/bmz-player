@@ -148,7 +148,7 @@ fn dp_flip_session_scores_the_shared_inputs_on_the_oracle_lanes() {
         let mut profile = ProfileConfig::new_default("default", "Default", 1);
         profile.play.rule_mode = RuleMode::Lr2;
         let mut session = load_game_session_for_chart(&db, id, &profile, options).unwrap();
-        let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+        let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
         session.audio_clock.pause_at(TimeUs(0));
         advance_session_frame(&mut session, &mut audio);
         let mut events = Vec::new();

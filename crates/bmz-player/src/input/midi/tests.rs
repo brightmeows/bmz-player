@@ -133,7 +133,7 @@ fn midi_disconnect_keeps_a_gamepad_with_the_same_device_id_held_in_gameplay() {
     use crate::input::gamepad::{
         GamepadButtonEvent, GamepadSlotMap, gamepad_device_id_from_stable_id, to_device_input_event,
     };
-    use bmz_audio::clock::AudioClock;
+    use bmz_audio_contract::clock::AudioClock;
     use bmz_core::input::InputDeviceKind::{Controller, Midi};
     use bmz_core::key_mode::InputKeyMode;
     use bmz_core::lane::{KeyMode, Lane};

@@ -42,7 +42,7 @@ fn round(
 
 fn advance(session: &mut GameSession, now: TimeUs) {
     session.audio_clock.pause_at(now);
-    advance_session_frame(session, &mut bmz_audio::queue::ScheduledSoundQueue::new());
+    advance_session_frame(session, &mut bmz_audio_contract::queue::ScheduledSoundQueue::new());
 }
 
 fn project(session: &GameSession, now: TimeUs) -> RenderSnapshot {

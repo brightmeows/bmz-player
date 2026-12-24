@@ -124,7 +124,10 @@ fn replay_comparison_uses_its_own_windows_and_matches_separate_playback() {
         let advance = |session: &mut GameSession| {
             session.audio_clock.set_playback_rate_percent(speed);
             session.audio_clock.pause_at(TimeUs(time));
-            advance_session_frame(session, &mut bmz_audio::queue::ScheduledSoundQueue::new())
+            advance_session_frame(
+                session,
+                &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
+            )
         };
         let frame = advance(&mut combined);
         let original = advance(&mut alone);
@@ -185,7 +188,10 @@ fn lr2_comparisons_replay_the_performed_chart_across_millisecond_boundaries() {
     let run = |mut play: GameSession, updates: &[i64]| {
         for &time in updates {
             play.audio_clock.pause_at(TimeUs(time));
-            advance_session_frame(&mut play, &mut bmz_audio::queue::ScheduledSoundQueue::new());
+            advance_session_frame(
+                &mut play,
+                &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
+            );
         }
         play
     };
@@ -358,7 +364,7 @@ fn replay_input_preview_does_not_consume_the_replay_or_mark_holds_and_releases()
     assert!(matches!(marks[5].judgement, Some((Judge::EmptyPoor, _))));
     let advance = |session: &mut GameSession| {
         session.audio_clock.pause_at(TimeUs(1_050_000));
-        advance_session_frame(session, &mut bmz_audio::queue::ScheduledSoundQueue::new())
+        advance_session_frame(session, &mut bmz_audio_contract::queue::ScheduledSoundQueue::new())
     };
     let actual = advance(&mut session);
     let original = advance(&mut plain);

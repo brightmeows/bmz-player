@@ -921,7 +921,7 @@ fn lr2_stage_replay_played_and_as_opponent(
     profile.play.rule_mode = RuleMode::Lr2;
     let chart = Arc::new(chart);
     let advance = |session: &mut bmz_gameplay::session::GameSession| {
-        let mut queue = bmz_audio::queue::ScheduledSoundQueue::new();
+        let mut queue = bmz_audio_contract::queue::ScheduledSoundQueue::new();
         for time in (0..=20_000_000).step_by(16_000) {
             session.audio_clock.pause_at(TimeUs(time));
             bmz_gameplay::session::advance_session_frame(session, &mut queue);

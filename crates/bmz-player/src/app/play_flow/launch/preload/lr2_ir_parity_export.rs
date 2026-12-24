@@ -191,7 +191,7 @@ fn play(case: &Case, session: &mut GameSession, edges: &[Edge]) -> Played {
         events: replay_events(edges),
         ..Default::default()
     });
-    let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+    let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
     let mut played = Played {
         mine_hits: 0,
         judge_events: Vec::new(),

@@ -751,6 +751,7 @@ dependencies = [
  "bmz-arena-client",
  "bmz-arena-proto",
  "bmz-audio",
+ "bmz-audio-contract",
  "bmz-chart",
  "bmz-core",
  "bmz-gameplay",

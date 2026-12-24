@@ -39,7 +39,7 @@ fn comparison_for(session: &GameSession, rule: RuleMode) -> &GameSession {
 
 fn advance_to(session: &mut GameSession, time: i64) {
     session.audio_clock.pause_at(TimeUs(time));
-    advance_session_frame(session, &mut bmz_audio::queue::ScheduledSoundQueue::new());
+    advance_session_frame(session, &mut bmz_audio_contract::queue::ScheduledSoundQueue::new());
 }
 
 #[test]

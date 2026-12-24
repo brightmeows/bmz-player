@@ -181,7 +181,7 @@ fn lr2_auto_scratch_stops_events_when_the_selected_branch_adds_a_scratch_mine() 
     game.audio_clock.pause_at(TimeUs(2_100_000));
     bmz_gameplay::session::advance_session_frame(
         &mut game,
-        &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+        &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
     );
     assert_ne!(game.chart.metadata.conditional_revision, 0);
     let session = PlaySessionObservation::from_session(&game);

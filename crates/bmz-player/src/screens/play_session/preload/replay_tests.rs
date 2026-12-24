@@ -94,7 +94,7 @@ fn play(options: PlaySessionOptions) -> GameSession {
     session.audio_clock.current_frame.store(9 * 48_000, std::sync::atomic::Ordering::Relaxed);
     bmz_gameplay::session::advance_session_frame(
         &mut session,
-        &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+        &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
     );
     session
 }
@@ -325,7 +325,7 @@ fn imported_s_random_uses_integer_milliseconds_and_hidden_notes_do_not_block_rep
         session.audio_clock.current_frame.store(7 * 48_000, std::sync::atomic::Ordering::Relaxed);
         bmz_gameplay::session::advance_session_frame(
             &mut session,
-            &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+            &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
         );
         assert_eq!(session.score.ex_score(), if hidden { 4 } else { 6 });
     }
@@ -448,7 +448,7 @@ fn ed_rian_replays_recorded_branches_independently_of_static_random() {
         session.audio_clock.current_frame.store(9 * 48_000, std::sync::atomic::Ordering::Relaxed);
         bmz_gameplay::session::advance_session_frame(
             &mut session,
-            &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+            &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
         );
         assert_eq!(session.conditional.decisions[0].branch, branch);
         assert_eq!(session.conditional.decisions[0].time, TimeUs(2_000_000));
@@ -523,7 +523,7 @@ fn ed_rian_battle_validates_the_opponent_chart_and_replays_only_the_opponent_bra
         session.audio_clock.current_frame.store(9 * 48_000, std::sync::atomic::Ordering::Relaxed);
         bmz_gameplay::session::advance_session_frame(
             &mut session,
-            &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+            &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
         );
         assert_eq!(session.rule_mode, RuleMode::Dx);
         assert!(session.conditional.decisions.is_empty());
@@ -557,7 +557,7 @@ fn ed_rian_branch_indices_follow_the_evaluation_time_of_the_selected_chart() {
     session.audio_clock.current_frame.store(9 * 48_000, std::sync::atomic::Ordering::Relaxed);
     bmz_gameplay::session::advance_session_frame(
         &mut session,
-        &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+        &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
     );
     assert_eq!(session.conditional.decisions[1].time, TimeUs(4_500_000));
     assert!(
@@ -743,7 +743,7 @@ fn native_replay_uses_recorded_rule_for_the_chart_and_judge_but_not_manual_retry
         session.audio_clock.current_frame.store(5 * 48_000, std::sync::atomic::Ordering::Relaxed);
         bmz_gameplay::session::advance_session_frame(
             &mut session,
-            &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+            &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
         );
         assert_eq!(session.score.ex_score(), expected_ex);
         let mut retry = PlayStartOptions::default();
@@ -823,7 +823,7 @@ fn explicit_beatoraja_scoring_is_local_to_playback_even_under_a_different_profil
     session.audio_clock.current_frame.store(9 * 48_000, std::sync::atomic::Ordering::Relaxed);
     bmz_gameplay::session::advance_session_frame(
         &mut session,
-        &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+        &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
     );
     assert_eq!((session.scored_total_notes, session.score.ex_score()), (2, 4));
 

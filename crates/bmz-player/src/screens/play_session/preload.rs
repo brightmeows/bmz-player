@@ -61,7 +61,7 @@ mod conditional_tests {
             session.audio_clock.pause_at(TimeUs(8_000_000));
             bmz_gameplay::session::advance_session_frame(
                 &mut session,
-                &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+                &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
             );
             assert_ne!(session.chart.metadata.conditional_revision, 0, "{mode:?}");
             assert_eq!(session.scored_total_notes, 2, "{mode:?}");
@@ -106,7 +106,7 @@ mod conditional_tests {
         session.audio_clock.pause_at(TimeUs(2_100_000));
         bmz_gameplay::session::advance_session_frame(
             &mut session,
-            &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+            &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
         );
         assert_ne!(session.chart.metadata.conditional_revision, 0);
         assert_eq!(session.score.past_notes, 1);
@@ -189,7 +189,7 @@ mod conditional_tests {
                 .store(9 * 48_000, std::sync::atomic::Ordering::Relaxed);
             bmz_gameplay::session::advance_session_frame(
                 &mut session,
-                &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+                &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
             );
             assert_eq!(session.chart.metadata.key_modes, initial, "{mode:?}");
             assert_eq!(session.chart.metadata.source_note_counts.unwrap().total, 3);
@@ -266,7 +266,7 @@ mod conditional_tests {
         session.audio_clock.current_frame.store(9 * 48_000, std::sync::atomic::Ordering::Relaxed);
         bmz_gameplay::session::advance_session_frame(
             &mut session,
-            &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+            &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
         );
         assert_eq!(session.conditional.decisions[0].time, TimeUs(3_000_000));
         assert_eq!(session.chart.lane_notes[Lane::Key7.index()].len(), 2);
@@ -415,7 +415,7 @@ mod auto_scratch_rule_tests {
             session.audio_clock.pause_at(TimeUs(2_100_000));
             bmz_gameplay::session::advance_session_frame(
                 &mut session,
-                &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+                &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
             );
             assert_ne!(session.chart.metadata.conditional_revision, 0, "{rule:?}");
             let expected =
@@ -4598,7 +4598,7 @@ mod legacy_reread_tests {
                 ],
                 ..Default::default()
             });
-            let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+            let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
             let mut now = 2_000_000;
             while now <= 4_500_000 {
                 session.audio_clock.pause_at(TimeUs(now));
@@ -4725,7 +4725,7 @@ mod legacy_reread_tests {
             },
             ..Default::default()
         });
-        let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+        let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
         let mut judgements = Vec::new();
         let mut now = 0;
         while now <= 14_000_000 {
@@ -5087,7 +5087,7 @@ mod legacy_reread_tests {
             PlaySessionOptions { rule_mode: RuleMode::Lr2, ..Default::default() },
         );
         session.autoplay = Some(bmz_gameplay::autoplay::AutoplayController::default());
-        let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+        let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
         let mut now = 0;
         while now <= 7_000_000 {
             session.audio_clock.pause_at(TimeUs(now));
@@ -5343,7 +5343,7 @@ mod legacy_reread_tests {
         }
         session.replay_player =
             Some(bmz_gameplay::replay::ReplayPlayer { events, ..Default::default() });
-        let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+        let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
         let mut lanes = Vec::new();
         let mut now = 1_000_000;
         while now <= 7_000_000 {
@@ -5572,7 +5572,7 @@ mod legacy_reread_tests {
         let chart = Arc::new(chart);
         let build = || build_game_session(chart.clone(), &profile, options.clone());
         let state_at_4010 = |mut session: bmz_gameplay::session::GameSession, from: i64| {
-            let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+            let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
             let mut now = from;
             while now <= 4_010_000 {
                 session.audio_clock.pause_at(TimeUs(now));
@@ -5875,7 +5875,7 @@ mod legacy_reread_tests {
                 PlaySessionOptions { rule_mode: RuleMode::Lr2, ..Default::default() },
             );
             session.autoplay = Some(bmz_gameplay::autoplay::AutoplayController::default());
-            let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+            let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
             let mut now = 0;
             while now <= 4_000_000 {
                 session.audio_clock.pause_at(TimeUs(now));
@@ -5946,7 +5946,7 @@ mod legacy_reread_tests {
         }
         session.replay_player =
             Some(bmz_gameplay::replay::ReplayPlayer { events, ..Default::default() });
-        let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+        let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
         let mut now = 0;
         while now <= 8_000_000 {
             session.audio_clock.pause_at(TimeUs(now));

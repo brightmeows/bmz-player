@@ -2409,7 +2409,7 @@ fn recorded_chart_modifiers_match_live_judgements_in_slots_courses_and_video() {
     assert!(!live.score_save_disabled && live.session.assist.score_update_enabled());
     let trace = |s: &mut GameSession, manual: bool| {
         s.state = PlayState::Playing;
-        let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+        let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
         let mut judgements = Vec::new();
         let mut mines = Vec::new();
         let mut gauge = Vec::new();

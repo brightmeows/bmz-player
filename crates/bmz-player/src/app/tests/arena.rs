@@ -1034,7 +1034,10 @@ fn a_stop_by_hand_ends_the_play_as_the_gameplay_settled_it() {
             running.gameplay.configure_prepared(|session| {
                 let note = session.chart.lane_notes.iter().flatten().next().unwrap().time;
                 session.audio_clock.pause_at(note);
-                advance_session_frame(session, &mut bmz_audio::queue::ScheduledSoundQueue::new());
+                advance_session_frame(
+                    session,
+                    &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
+                );
                 assert_eq!(session.state, PlayState::Playing);
                 session.audio_clock.running = true;
             });

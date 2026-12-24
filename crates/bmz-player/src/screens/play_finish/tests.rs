@@ -1556,7 +1556,7 @@ fn directly_owned_session_saves_its_settled_gauge_end_points() {
     invisible.time = TimeUs(5_000_000);
     chart.lane_notes[Lane::Key1.index()].push(invisible);
     chart.end_time = TimeUs(5_000_000);
-    let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+    let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
     session.audio_clock.pause_at(TimeUs(0));
     bmz_gameplay::session::advance_session_frame(&mut session, &mut audio);
     let settled_at =
@@ -1656,7 +1656,7 @@ fn early_finish_round_trips_saved_gauge_and_lamp_before_later_mine() {
         scratch_direction: None,
     });
 
-    let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+    let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
     live.audio_clock.pause_at(TimeUs(0));
     bmz_gameplay::session::advance_session_frame(&mut live, &mut audio);
     assert!(live.judge.is_exhausted(&live.chart));
@@ -1738,8 +1738,10 @@ fn lr2_hold_judgements_round_trip_through_result_storage() {
         }
         let end = TimeUs(chart.end_time.0 + bmz_gameplay::session::SESSION_END_MARGIN_US + 1);
         live.audio_clock.pause_at(end);
-        let frame =
-            advance_session_frame(&mut live, &mut bmz_audio::queue::ScheduledSoundQueue::new());
+        let frame = advance_session_frame(
+            &mut live,
+            &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
+        );
         assert_eq!(live.score.past_notes, if hln { 1 } else { 3 });
         assert_eq!(live.score.max_combo, if hln { 0 } else { 2 });
         if hln {
@@ -1761,7 +1763,7 @@ fn lr2_hold_judgements_round_trip_through_result_storage() {
             replay.audio_clock.pause_at(end);
             let frame = advance_session_frame(
                 &mut replay,
-                &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+                &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
             );
             (replay, frame)
         } else {
@@ -1822,7 +1824,7 @@ fn ready_holds_round_trip_a_scratch_ln_and_mines_without_press_edges() {
             ..key
         };
         update_lane_key_states(&mut live, &[key, down]);
-        let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+        let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
         let mut hits = Vec::new();
         let mut judgements = Vec::new();
         // Finish naturally past the final tap and the end margin. An explicit stop
@@ -1900,7 +1902,7 @@ fn manual_stop_replays_the_last_scored_press_without_hitting_the_next_mine() {
         device_kind: InputDeviceKind::Keyboard,
         scratch_direction: None,
     });
-    let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+    let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
     live.audio_clock.pause_at(TimeUs(250_125));
     bmz_gameplay::session::advance_session_frame(&mut live, &mut audio);
     live.play_end.request(PlayEndRequest::ManualStop);
@@ -1966,7 +1968,7 @@ fn manual_stop_adds_only_elapsed_time_to_player_stats() {
         live.play_end.request(PlayEndRequest::ManualStop);
         bmz_gameplay::session::advance_session_frame(
             &mut live,
-            &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+            &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
         );
         assert!(live.manually_stopped);
         assert_eq!(live.result_settled_at(), Some(stopped_at));
@@ -2039,7 +2041,7 @@ fn negative_offset_hard_failure_after_a_branch_round_trips() {
     };
     let mut live = setup();
     live.offsets.input_offset_us = -50_000;
-    let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+    let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
     for now in [1_800_000, 1_815_000, 2_000_000, 2_040_000] {
         if now < 2_000_000 {
             live.conditional.pending_inputs.push(InputEvent {
@@ -2095,7 +2097,7 @@ fn early_finish_round_trips_saved_hcn_gauge_and_lamp_with_input_offset() {
     for (offset, finish) in [(50_000, 1_242_000), (-50_000, 1_510_000)] {
         let mut live = session();
         live.offsets.input_offset_us = offset;
-        let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+        let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
         let press = 1_000_000 - offset;
         for now in (press..=finish).step_by(1_000) {
             if now == press || now == 1_240_000 - offset {
@@ -2148,7 +2150,7 @@ fn manual_stop_discards_inputs_judged_after_the_stop_with_positive_offset() {
     };
     let mut live = session();
     live.offsets.input_offset_us = 50_000;
-    let mut audio = bmz_audio::queue::ScheduledSoundQueue::new();
+    let mut audio = bmz_audio_contract::queue::ScheduledSoundQueue::new();
     // The press at 1.950s is judged at 2.000s. The release at 1.990s would be
     // judged at 2.040s, after the stop at 2.010s.
     for now in (1_950_000..=2_010_000).step_by(1_000) {
@@ -2241,7 +2243,7 @@ fn assert_recorded_stop_round_trip(
     replay.audio_clock.pause_at(playback_time);
     let frame = bmz_gameplay::session::advance_session_frame(
         &mut replay,
-        &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+        &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
     );
     assert_eq!(replay.state, live.state);
     assert_eq!(replay.scoring_closed_at, live.scoring_closed_at);
@@ -2410,7 +2412,7 @@ pub(crate) fn session() -> GameSession {
         scored_total_notes: bmz_gameplay::score::scored_note_count(&chart),
         assist: Default::default(),
         timing_map: Arc::new(timing_map),
-        audio_clock: bmz_audio::clock::AudioClock::stopped(48_000),
+        audio_clock: bmz_audio_contract::clock::AudioClock::stopped(48_000),
         input_system: InputSystem {
             backend: Box::new(NullInputBackend),
             translator: Box::new(DefaultInputTranslator {
@@ -3070,7 +3072,7 @@ fn finish_comparison_play(session: &mut GameSession, press: Option<TimeUs>) {
     session.audio_clock.pause_at(end);
     bmz_gameplay::session::advance_session_frame(
         session,
-        &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+        &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
     );
     assert_eq!(session.state, PlayState::Finished);
 }
@@ -3133,13 +3135,13 @@ fn lr2_replay_preserves_a_late_comparison_bad_outside_the_primary_input_stream()
     live.audio_clock.pause_at(TimeUs(500_000));
     bmz_gameplay::session::advance_session_frame(
         &mut live,
-        &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+        &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
     );
     assert_eq!(live.score.judges.fast_pgreat + live.score.judges.slow_pgreat, 1);
     live.audio_clock.pause_at(TimeUs(1_201_000));
     bmz_gameplay::session::advance_session_frame(
         &mut live,
-        &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+        &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
     );
     assert!(live.scoring_closed_at.is_some());
     assert!(live.comparisons[0].session.scoring_closed_at.is_none());
@@ -4096,7 +4098,7 @@ fn an_lr2_auto_scratch_play_counts_only_the_branches_it_played() {
             session.audio_clock.pause_at(TimeUs(at));
             bmz_gameplay::session::advance_session_frame(
                 session,
-                &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+                &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
             );
         };
         let assisted = |session: &GameSession| session.result_assist().level == AssistLevel::Assist;
@@ -4437,7 +4439,7 @@ fn saved_replay_preserves_two_lr2_repolls_at_one_conventional_scoring_time() {
         live.audio_clock.pause_at(TimeUs(at));
         bmz_gameplay::session::advance_session_frame(
             &mut live,
-            &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+            &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
         );
     }
     finish_comparison_play(&mut live, None);
@@ -4497,7 +4499,7 @@ fn saved_lr2_repoll_keeps_grace_on_the_reordered_late_edge() {
             live.audio_clock.pause_at(TimeUs(at));
             bmz_gameplay::session::advance_session_frame(
                 &mut live,
-                &mut bmz_audio::queue::ScheduledSoundQueue::new(),
+                &mut bmz_audio_contract::queue::ScheduledSoundQueue::new(),
             );
         }
         finish_comparison_play(&mut live, None);
@@ -4713,7 +4715,7 @@ fn finished_lr2_stage(
         crate::screens::play_start::play_session_options_from_start(&defaults, replayed)
             .replay_player;
     let mut session = build_game_session(Arc::new(chart), &profile, options);
-    let mut queue = bmz_audio::queue::ScheduledSoundQueue::new();
+    let mut queue = bmz_audio_contract::queue::ScheduledSoundQueue::new();
     for time in (0..=end + 2_000_000).step_by(16_000) {
         session.audio_clock.pause_at(TimeUs(time));
         bmz_gameplay::session::advance_session_frame(&mut session, &mut queue);
